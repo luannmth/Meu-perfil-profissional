@@ -1,0 +1,408 @@
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #1a1a1a;
+            color: #fff;
+            font-family: 'Dancing Script', cursive;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* --- CSS DO WHATSAPP (MOVIDO PARA FORA DO MEDIA QUERY) --- */
+        .btn-whats {
+            display: inline-block;
+            padding: 16px 35px;
+            background-color: #ff3366;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-family: sans-serif; /* Fonte legível para o botão */
+            font-weight: bold;
+            font-size: 1.1em;
+            box-shadow: 0 10px 20px rgba(255, 51, 102, 0.3);
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .btn-whats:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 51, 102, 0.4);
+            background-color: #e62e5c;
+        }
+
+        .btn-whats:active {
+            transform: scale(0.95);
+        }
+        /* --------------------------------------------------------- */
+
+        .carousel-container {
+            width: 95%;
+            max-width: 400px;
+            margin: 20px auto;
+            position: relative;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 20px rgba(255,51,102,0.3);
+        }
+
+        .carousel {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 550px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 24px;
+            animation: fall 8s linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(-100%) rotate(0deg); opacity: 0; }
+            50% { opacity: 0.7; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            padding: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .text-container {
+            background: rgba(255, 51, 102, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 51, 102, 0.2);
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
+        }
+
+        .text-container p {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            font-size: 1.05em;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .love-table {
+            margin: 25px auto;
+            border-collapse: separate;
+            border-spacing: 15px;
+            position: relative;
+            max-width: 800px;
+        }
+
+        .love-table::before {
+            content: '';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2em;
+            animation: pulse 1.5s infinite;
+        }
+
+        .love-table td {
+            background: rgba(255, 51, 102, 0.15);
+            border: 2px solid #ff3366;
+            border-radius: 15px;
+            padding: 20px;
+            min-width: 120px;
+            text-align: center;
+            position: relative;
+            backdrop-filter: blur(5px);
+            box-shadow: 0 4px 15px rgba(255, 51, 102, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .love-table td span {
+            display: block;
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #ff3366;
+            margin-bottom: 5px;
+        }
+
+        .love-table td:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.3);
+        }
+
+        @keyframes pulse {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+
+        .counter {
+            font-size: 1.2em;
+            margin: 20px 0;
+            color: #ff3366;
+            text-align: center;
+            width: 100%;
+            display: block;
+            padding: 10px 0;
+        }
+
+        .music-player {
+            margin: 30px 0;
+            padding: 15px;
+            background: rgba(255,51,102,0.1);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5em; }
+            .carousel-container { max-width: 350px; }
+            .carousel-item { height: 480px; }
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2em; }
+            .carousel-container { max-width: 300px; }
+            .carousel-item { height: 420px; }
+            .love-table { border-spacing: 5px; width: 95%; }
+            .love-table td { padding: 10px; min-width: 80px; font-size: 0.9em; }
+            .love-table td span { font-size: 1.2em; }
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1.2s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+         
+
+        .body-entrada { /* Parte do css do botao surpresa */
+
+            background-color: #000;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .btn-surpresa {
+            padding: 15px 30px;
+            font-size: 1.5em;
+            background-color: #ff0066;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            animation: pulsar 1.5s infinite;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Arial', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        @keyframes pulsar {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .btn-surpresa:hover {
+            animation: none;
+            transform: scale(1.1);
+            background-color: #ff1493;
+        }
+
+        @media (max-width: 480px) {
+            .btn-surpresa {
+                padding: 12px 24px;
+                font-size: 1.2em;
+            }
+        }
+
+        .carousel-item video {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; /* Isso faz o vídeo se comportar como o cover da foto */
+       } 
+
+       .streak-container { /*parte do css botao coraçao */
+            margin: 40px auto;
+            text-align: center;
+        }
+
+        .heart-wrapper {
+            position: relative;
+            display: inline-block;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+
+        #streak-msg {
+            font-size: 1.5em; /* Aqui você controla o tamanho da frase */
+            font-weight: bold; /* Deixa a letra mais grossa */
+            color: #ffffff; /* Cor branca para destacar no fundo escuro */
+            margin-bottom: 15px; /* Cria um espaço entre a frase e o coração */
+            font-family: 'Dancing Script', cursive; /* Usa uma fonte mais moderna */
+            text-align: center;
+}
+        
+        /* O número no meio do coração */
+        #streak-counter {
+            position: absolute;
+            top: 70%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            font-family: 'Arial', sans-serif;
+            font-weight: bold;
+            font-size: 2.0em;
+            color: white;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+            pointer-events: none; /* Deixa o clique passar para o coração */
+        }
+
+        .heart-shape {
+            font-size: 100px;
+            filter: grayscale(100%) opacity(0.5); /* Começa "apagado" */
+            transition: all 0.5s ease;
+        }
+
+        /* Quando o coração estiver ativo (clicado hoje) */
+        .heart-wrapper.active .heart-shape {
+            filter: grayscale(0%) opacity(1);
+            transform: scale(1.2);
+            text-shadow: 0 0 20px rgba(255, 51, 102, 0.8);
+        }
+
+        /* Animação de pulso estilo TikTok */
+        .heart-wrapper.active {
+            animation: pulse-heart 1.5s infinite;
+        }
+
+        @keyframes pulse-heart {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        
+        .heart-wrapper {
+         position: relative; /* Garante que a mensagem fique presa ao coração */
+}
+    .heart-tooltip {
+        position: absolute;
+        top: -65px; /* Subi um pouco mais para não tampar o número */
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ff3366; /* Rosa sólido e vibrante */
+        color: white;
+        padding: 10px 20px; /* Mais espaço interno para a letra respirar */
+        border-radius: 30px;
+        
+        /* FONTE E VISIBILIDADE */
+        font-family: 'Montserrat', 'Segoe UI', Tahoma, sans-serif;
+        font-weight: 800; /* Deixa a letra bem gordinha/negrito */
+        font-size: 1.1em; /* Tamanho maior */
+        letter-spacing: 0.5px; /* Espaço entre letras ajuda na leitura */
+        
+        white-space: nowrap;
+        opacity: 0;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Animação mais suave */
+        pointer-events: none;
+        z-index: 1000;
+        
+        /* SOMBRA E BRILHO */
+        box-shadow: 0 5px 20px rgba(255, 51, 102, 0.4);
+    }
+
+    /* Quando o balão aparece */
+    .heart-tooltip.show {
+        opacity: 1;
+        top: -75px;
+    }
+
+
+    /* Regra específica para o título do contador */
+        #titulo-contador {
+            font-size: 2.5rem;    /* Mude o número para aumentar ou diminuir */
+            font-weight: bold;     /* Deixa a letra mais grossinha */
+            margin-bottom: 20px;   /* Espaço entre o título e os números */
+            text-align: center;    /* Garante que esteja centralizado */
+            color: #ffffff;    /* Cor opcional (ajuste conforme seu tema) */
+        }
+
+        /* Ajuste para telas de celular (responsivo) */
+        @media (max-width: 600px) {
+            #titulo-contador {
+                font-size: 1.8rem; /* Diminui um pouco no celular para não quebrar a linha */
+            }
+        }
+
+       /* Container das bolinhas */
+.carousel-indicators {
+    position: relative !important;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 18px;            /* Aumentei o espaço entre elas para não ficarem grudadas */
+    margin-top: 30px;     /* Espaço maior entre a foto e as bolinhas */
+    margin-bottom: 20px;
+    z-index: 10;
+    width: 100%;
+}
+
+/* Estilo da bolinha normal (inativa) */
+.dot {
+    width: 7px;
+    height: 7px;
+    background-color: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;   /* Começa como um círculo perfeito */
+    cursor: pointer;
+    /* O SEGREDO: transição suave para a largura e cor */
+    transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+                background-color 0.3s ease, 
+                border-radius 0.3s ease;
+}
+
+/* Estilo da bolinha ATIVA (Alongada) */
+.dot.active {
+    width: 22px;          /* Ela estica para virar uma 'pílula' */
+    background-color: #ffffff;
+    border-radius: 20px;  /* Ajusta o raio para manter o formato de pílula nas pontas */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.4);
+}
