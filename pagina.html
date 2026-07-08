@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+
+<head>
+
+     <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+     <meta http-equiv="Pragma" content="no-cache">
+     <meta http-equiv="Expires" content="0">
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title> Projeto </title>
+    
+    <meta http-equiv="cache-control" content="no-cache, must-revalidate, post-check=0, pre-check=0" />
+    <meta http-equiv="cache-control" content="max-age=0" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="pragma" content="no-cache" />
+
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1109">
+
+</head>
+
+<body>
+
+
+
+  <div class="hearts" id="hearts"></div>
+
+
+    <div class="content">
+        <h1 class="reveal">Perfil profissional</h1>
+
+        <div class="text-container">
+            <p>
+               Como estudante de Engenharia de Software, acredito que a melhor forma de consolidar o aprendizado teórico da faculdade é colocando a mão na massa. Por isso, decidi desenvolver meu próprio site de perfil pessoal!
+
+Neste projeto, apliquei conceitos de desenvolvimento web e integração de serviços em nuvem, criando uma interface dinâmica e responsiva.
+
+🛠️ O que utilizei no projeto:
+
+HTML5 e CSS3: Para uma estrutura limpa, semântica e estilização moderna (incluindo carrossel dinâmico e animações de scroll).
+
+JavaScript (Vanilla): Lógica para manipulação do DOM, cálculos de tempo precisos para contadores em tempo real e controle de mídia.
+
+Firebase (Realtime Database): Integração com banco de dados NoSQL em tempo real para computar interações dos usuários de forma instantânea.
+
+O código está totalmente aberto e disponível no meu GitHub para quem quiser acompanhar a arquitetura do projeto.
+            </p>
+        </div>
+<div class="streak-container reveal">
+    <p id="streak-msg">Clique no botao! ✨</p>
+    
+    <div id="heart-btn" class="heart-wrapper">
+        <span id="streak-counter">0</span>
+        <div class="heart-shape">👨🏻‍💻</div>
+        <div id="heart-message" class="heart-tooltip"></div>
+    </div>
+</div>
+
+        <h2 id="titulo-contador" class="reveal">Contando as horaspro hexa</h2>
+
+        <table class="love-table reveal">
+            <tr>
+                <td><span id="anos">00</span> anos</td>
+                <td><span id="meses">00</span> meses</td>
+                <td><span id="dias">00</span> dias</td>
+            </tr>
+            <tr>
+                <td><span id="horas">00</span> horas</td>
+                <td><span id="minutos">00</span> minutos</td>
+                <td><span id="segundos">00</span> segundos</td>
+            </tr>
+        </table>
+
+
+
+        <div class="reveal" style="margin: 30px 0;">
+            <span class="btn-whats" style="cursor: default; display: inline-block;">
+             Ouça a música!
+            </span>
+        </div>
+                
+            <div class="music-player">
+            <iframe 
+                id="spotify-player" 
+                style="border-radius:12px" 
+                width="100%" 
+                height="352" 
+                frameBorder="0" 
+                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
+                src="">
+            </iframe>
+        </div>
+    </div> <!-- Fecha a div class="content" se ela estiver aberta -->
+
+    <!-- SCRIPTS DO FIREBASE (VERSÃO COMPAT) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
+    <script>
+        // Configuração com as credenciais do seu novo projeto
+        const firebaseConfig = {
+            apiKey: "AIzaSyD0z6SBI8Ez0Q3HcJs4TxZywupPQZEngPw",
+            authDomain: "projeto-perfil-e4b34.firebaseapp.com",
+            databaseURL: "https://projeto-perfil-e4b34-default-rtdb.firebaseio.com",
+            projectId: "projeto-perfil-e4b34",
+            storageBucket: "projeto-perfil-e4b34.firebasestorage.app",
+            messagingSenderId: "273643614453",
+            appId: "1:273643614453:web:689136033b296fe03e55bc",
+            measurementId: "G-5PV916NSVD"
+        };
+
+        // Inicializa o Firebase
+        firebase.initializeApp(firebaseConfig);
+        
+        // Cria a conexão com o Banco de Dados para o seu script.js usar
+        const database = firebase.database();
+    </script>
+
+    <!-- SEU ARQUIVO DE LOGICA DO SITE -->
+    <script src="script.js?v=1109"></script>
+</body>
+
+</html>
